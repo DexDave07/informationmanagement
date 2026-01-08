@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+    /* Body */
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #6c5ce7, #00b894);
+    }
+
+    /* Login Card */
+    .login-container {
+        background: #fff;
+        width: 360px;
+        padding: 40px 35px;
+        border-radius: 15px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    /* Header */
+    .login-container h2 {
+        color: #2d3436;
+        margin-bottom: 30px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    /* Inputs */
+    .login-container input {
+        width: 100%;
+        padding: 14px 15px;
+        margin: 12px 0;
+        border: 1px solid #dfe6e9;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: 0.3s;
+        box-sizing: border-box;
+    }
+
+    .login-container input:focus {
+        outline: none;
+        border-color: #6c5ce7;
+        box-shadow: 0 0 10px rgba(108,92,231,0.3);
+    }
+
+    /* Button */
+    .login-container button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 20px;
+        background: #6c5ce7;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-container button:hover {
+        background: #341f97;
+    }
+
+    /* Error message */
+    .error {
+        color: #d63031;
+        font-size: 14px;
+        margin-top: 10px;
+        min-height: 18px;
+    }
+
+    /* Optional subtle floating circles */
+    .login-container::before,
+    .login-container::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(108,92,231,0.1);
+        z-index: 0;
+    }
+
+    .login-container::before {
+        width: 100px;
+        height: 100px;
+        top: -30px;
+        right: -30px;
+    }
+
+    .login-container::after {
+        width: 150px;
+        height: 150px;
+        bottom: -50px;
+        left: -50px;
+    }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Login Now!!</h2>
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+    <div id="error" class="error"></div>
+</div>
+
+<script>
+    function login() {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+
+        // Simple admin credentials
+        const adminUser = "admin@gmail.com";
+        const adminPass = "admin";
+
+        if(username === adminUser && password === adminPass) {
+            sessionStorage.setItem("isAdminLoggedIn", "true");
+            window.location.href = "index.html";
+        } else {
+            document.getElementById('error').innerText = "Invalid username or password!";
+        }
+    }
+
+    // Auto-redirect if already logged in
+    if(sessionStorage.getItem("isAdminLoggedIn") === "true") {
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

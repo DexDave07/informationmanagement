@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Student Information Management</h2>
+        
+        <button class="open-modal" onclick="openModal()">+ Add Student</button>
+    </div>
+    <br>
+    <br>
+
+    <!-- Search and Filter -->
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search by ID, Name, or Course" onkeyup="filterStudents()">
+        <select id="courseFilter" onchange="filterStudents()">
+            <option value="">All Courses</option>
+        </select>
+    </div>
+
+    
+    <!-- Student Table -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Picture</th>
+                    <th>Student ID</th>
+                    <th>First Name</th>
+                    <th>Middle Name</th>
+                    <th>Surname</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Course</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<button onclick="logout()" style="position:absolute; top:20px; right:20px; padding:10px 20px; background:#e74c3c; color:#fff; border:none; border-radius:8px; cursor:pointer;">Logout</button>
+
+<script>
+function logout() {
+    sessionStorage.removeItem("isAdminLoggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+
+<!-- MODAL -->
+<div id="studentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3 id="modalTitle">Add Student</h3>
+
+        <form id="studentForm" enctype="multipart/form-data"> <!-- Add enctype for file upload -->
+            <input type="hidden" id="edit_id">
+
+            <input type="text" id="student_id" placeholder="Student ID" required>
+            <input type="text" id="first_name" placeholder="First Name" required>
+            <input type="text" id="middle_name" placeholder="Middle Name">
+            <input type="text" id="surname" placeholder="Surname" required>
+            <input type="date" id="dob" placeholder="Date of Birth" required>
+            <select id="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="number" id="age" placeholder="Age" required>
+            <input type="text" id="course" placeholder="Course" required>
+            <input type="text" id="year_level" placeholder="Year Level" required>
+            <input type="text" id="section" placeholder="Section / Class" required>
+            <input type="text" id="contact_number" placeholder="Contact Number" required>
+            <input type="email" id="email_address" placeholder="Email Address" required>
+            <input type="text" id="parent_name" placeholder="Parent / Guardian Name" required>
+            <input type="text" id="emergency_contact" placeholder="Emergency Contact Number" required>
+
+            <!-- Student Picture -->
+            <label for="student_picture">Upload Picture:</label>
+            <input type="file" id="student_picture" accept="image/*">
+
+            <button type="submit">Save Student</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
